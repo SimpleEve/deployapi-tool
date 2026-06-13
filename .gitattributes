@@ -1,0 +1,19 @@
+# Normalize line endings across this Windows+macOS project.
+# Store LF in the repo AND check out LF on all platforms — kills CRLF/LF churn
+# (genesis commit emitted "LF will be replaced by CRLF" warnings).
+* text=auto eol=lf
+
+# Windows batch scripts keep CRLF
+*.cmd text eol=crlf
+*.bat text eol=crlf
+
+# Binary assets — never touch line endings
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.icns binary
+*.woff binary
+*.woff2 binary
+*.ttf binary

@@ -1,0 +1,24 @@
+[package]
+name = "deploy-newapi-tool"
+version = "0.0.0"
+description = "DeployAPI Tool desktop shell"
+authors = ["EveStudio"]
+edition = "2021"
+rust-version = "1.77"
+
+[dependencies]
+tauri = { version = "2", features = ["image-png", "tray-icon"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# credential-store 底层：OS 安全存储（Win Credential Manager/DPAPI、mac Keychain）。
+# 仅启用 Win/mac 原生后端（MVP 不启用 Linux Secret Service，避免 dbus/openssl 构建依赖）。
+keyring = { version = "3", default-features = false, features = ["apple-native", "windows-native"] }
+tauri-plugin-opener = "2"
+# 修真机 CORS：真实读路径 HTTP 从 Rust 侧发，绕过 webview 强制 CORS（用户实例任意跨域）。
+tauri-plugin-http = "2"
+# 修设置不持久化：用户设置切片（非密——连接配置/UI 偏好/阈值/路径/自启 + secretRef 指针）落盘到 app_data_dir。
+# 明文 token 仍只在 keychain（keyring），store 只存 secretRef 指针，绝无明文。
+tauri-plugin-store = "2"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }

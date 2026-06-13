@@ -1,0 +1,16 @@
+# eo-project vault link (junction to project management side)
+eo-doc/vault
+
+# eo-doc sync cursor (activates after git init)
+eo-doc/.sync-cursor
+
+# --- appended at genesis: build / deps / logs / generated ---
+node_modules/
+dist/
+src-tauri/target/
+*.log
+test-results/
+.codegraph/
+.claude/settings.local.json
+.DS_Store
+Thumbs.db
